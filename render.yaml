@@ -6,6 +6,8 @@ services:
       url: quay.io/invidious/invidious:latest
     plan: free
     envVars:
+      - key: PORT
+        value: 3000
       - key: DB_PASS
         fromDatabase:
           name: invidious-db
@@ -19,10 +21,10 @@ services:
             port: 5432
             dbname: invidious
           check_tables: true
-          hmac_key: "change_this_to_32_random_letters_123456"
+          hmac_key: "8f4b2c9a71d0e53f6a89b12c4d7e0f3a"
           invidious_companion:
-            - private_url: "http://invidious-companion:10000"
-          invidious_companion_key: "change_this_16_chr"
+            - private_url: "http://invidious-companion:8282"
+          invidious_companion_key: "9c3e7a1f5b8d204e"
 
   - type: web
     name: invidious-companion
@@ -31,8 +33,10 @@ services:
       url: quay.io/invidious/invidious-companion:latest
     plan: free
     envVars:
+      - key: PORT
+        value: 8282
       - key: SERVER_SECRET_KEY
-        value: "change_this_16_chr"
+        value: "9c3e7a1f5b8d204e"
 
 databases:
   - name: invidious-db
