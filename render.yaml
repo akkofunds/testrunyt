@@ -8,22 +8,16 @@ services:
     envVars:
       - key: PORT
         value: 3000
-      - key: DB_PASS
+      - key: INVIDIOUS_DATABASE_URL
         fromDatabase:
           name: invidious-db
-          property: password
+          property: connectionString
       - key: INVIDIOUS_CONFIG
         value: |
-          db:
-            user: invidious
-            password: ${DB_PASS}
-            host: invidious-db
-            port: 5432
-            dbname: invidious
           check_tables: true
           hmac_key: "8f4b2c9a71d0e53f6a89b12c4d7e0f3a"
           invidious_companion:
-            - private_url: "http://invidious-companion:8282"
+            - private_url: "https://onrender.com"
           invidious_companion_key: "9c3e7a1f5b8d204e"
 
   - type: web
