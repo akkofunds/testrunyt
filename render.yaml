@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: invidious-web
+    runtime: image
+    image:
+      url: quay.io/invidious/invidious:latest
+    plan: free
+    envVars:
+      - key: INVIDIOUS_CONFIG
+        value: |
+          db:
+            user: invidious
+            password: invidious_password_123
+            host: invidious-db
+            port: 5432
+            dbname: invidious
+          check_tables: true
+          hmac_key: "change_this_to_32_random_letters_123456"
+          invidious_companion:
+            - private_url: "http://invidious-companion:8282"
+          invidious_companion_key: "change_this_16_chr"
+
+  - type: pserv
+    name: invidious-companion
+    runtime: image
+    image:
+      url: quay.io/invidious/invidious-companion:latest
+    plan: starter
+    envVars:
+      - key: SERVER_SECRET_KEY
+        value: "change_this_16_chr"
+
+databases:
+  - name: invidious-db
+    databaseName: invidious
+    user: invidious
+    plan: free
