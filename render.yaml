@@ -17,7 +17,7 @@ services:
           check_tables: true
           hmac_key: "8f4b2c9a71d0e53f6a89b12c4d7e0f3a"
           invidious_companion:
-            - private_url: "https://onrender.com"
+            - private_url: "https://invidious-companion-79rn.onrender.com/"
           invidious_companion_key: "9c3e7a1f5b8d204e"
 
   - type: web
