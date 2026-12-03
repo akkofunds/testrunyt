@@ -16,6 +16,21 @@ services:
         value: |
           check_tables: true
           hmac_key: "8f4b2c9a71d0e53f6a89b12c4d7e0f3a"
+          invidious_companion:
+            - private_url: "https://invidious-companion-79rn.onrender.com"
+          invidious_companion_key: "9c3e7a1f5b8d204e"
+
+  - type: web
+    name: invidious-companion
+    runtime: image
+    image:
+      url: quay.io/invidious/invidious-companion:latest
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8282
+      - key: SERVER_SECRET_KEY
+        value: "9c3e7a1f5b8d204e"
 
 databases:
   - name: invidious-db
